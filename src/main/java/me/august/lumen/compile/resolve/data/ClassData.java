@@ -50,11 +50,15 @@ public class ClassData extends BaseData {
         if (cls.getSuperclass() != null)
             data.superClass = cls.getSuperclass().getName();
 
-        String[] interfaces = new String[cls.getInterfaces().length];
-        for (int i = 0; i < interfaces.length; i++) {
-            interfaces[i] = cls.getInterfaces()[i].getName();
+        // Skip interfaces added to JDK classes after Java 8 (Constable, ConstantDesc)
+        java.util.List<String> names = new java.util.ArrayList<>();
+        for (Class<?> itf : cls.getInterfaces()) {
+            String n = itf.getName();
+            if (n.equals("java.lang.constant.Constable") || n.equals("java.lang.constant.ConstantDesc"))
+                continue;
+            names.add(n);
         }
-        data.interfaces = interfaces;
+        data.interfaces = names.toArray(new String[0]);
 
         for (Method method : cls.getDeclaredMethods()) {
             Type returnType = Type.getType(method.getReturnType());

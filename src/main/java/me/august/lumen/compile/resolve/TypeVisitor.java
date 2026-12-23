@@ -41,10 +41,9 @@ public abstract class TypeVisitor implements ASTVisitor {
 
     @Override
     public void visitExpression(Expression expr) {
-        if (expr instanceof Typed) {
-            Typed typed = (Typed) expr;
+        if (expr instanceof Typed typed) {
             if (!typed.isResolved())
-                visitType((Typed) expr);
+                visitType(typed);
         }
     }
 

@@ -30,8 +30,8 @@ public interface Expression extends CodeBlock, VisitorConsumer {
             }
         }
 
-        if (this instanceof OwnedExpr) {
-            Expression owned = ((OwnedExpr) this).getOwner();
+        if (this instanceof OwnedExpr expr) {
+            Expression owned = expr.getOwner();
             if (owned != null)
                 owned.accept(visitor);
         }

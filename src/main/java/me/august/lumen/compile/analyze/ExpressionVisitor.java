@@ -7,73 +7,73 @@ public interface ExpressionVisitor extends ASTVisitor {
 
     @Override
     default void visitExpression(Expression expr) {
-        if (expr instanceof OwnedExpr)
-            visitOwnedExpression((OwnedExpr) expr);
-        if (expr instanceof BinaryExpression)
-            visitBinaryExpression((BinaryExpression) expr);
-        if (expr instanceof TerminalExpression)
-            visitTerminalExpression((TerminalExpression) expr);
+        if (expr instanceof OwnedExpr ownedExpr)
+            visitOwnedExpression(ownedExpr);
+        if (expr instanceof BinaryExpression expression)
+            visitBinaryExpression(expression);
+        if (expr instanceof TerminalExpression expression1)
+            visitTerminalExpression(expression1);
 
-        if (expr instanceof CastExpr)
-            visitCastExpression((CastExpr) expr);
-        else if (expr instanceof StaticMethodCall)
-            visitStaticMethodCallExpression((StaticMethodCall) expr);
-        else if (expr instanceof TrueExpr)
-            visitTrueExpression((TrueExpr) expr);
-        else if (expr instanceof FalseExpr)
-            visitFalseExpression((FalseExpr) expr);
-        else if (expr instanceof NumExpr)
-            visitNumberExpression((NumExpr) expr);
-        else if (expr instanceof IdentExpr)
-            visitIdentExpression((IdentExpr) expr);
-        else if (expr instanceof NullExpr)
-            visitNullExpression((NullExpr) expr);
-        else if (expr instanceof ArrayAccessExpr)
-            visitArrayAccessExpression((ArrayAccessExpr) expr);
-        else if (expr instanceof StaticField)
-            visitStaticFieldExpression((StaticField) expr);
-        else if (expr instanceof NotExpr)
-            visitNotExpression((NotExpr) expr);
-        else if (expr instanceof ConstructorCallExpr)
-            visitConstructorExpression((ConstructorCallExpr) expr);
-        else if (expr instanceof MethodCallExpr)
-            visitMethodCallExpression((MethodCallExpr) expr);
-        else if (expr instanceof AndExpr)
-            visitAndExpression((AndExpr) expr);
-        else if (expr instanceof EqExpr)
-            visitEqExpression((EqExpr) expr);
-        else if (expr instanceof OrExpr)
-            visitOrExpression((OrExpr) expr);
-        else if (expr instanceof AssignmentExpr)
-            visitAssignmentExpression((AssignmentExpr) expr);
-        else if (expr instanceof RangeExpr)
-            visitRangeExpression((RangeExpr) expr);
-        else if (expr instanceof ShiftExpr)
-            visitShiftExpression((ShiftExpr) expr);
-        else if (expr instanceof AddExpr)
-            visitAddExpression((AddExpr) expr);
-        else if (expr instanceof RelExpr)
-            visitRelExpression((RelExpr) expr);
-        else if (expr instanceof BitXorExpr)
-            visitBitXorExpression((BitXorExpr) expr);
-        else if (expr instanceof BitOrExpr)
-            visitBitOrExpression((BitOrExpr) expr);
-        else if (expr instanceof MultExpr)
-            visitMultExpression((MultExpr) expr);
-        else if (expr instanceof BitAndExpr)
-            visitBitAndExpression((BitAndExpr) expr);
-        else if (expr instanceof ArrayInitializerExpr)
-            visitArrayInitializerExpression((ArrayInitializerExpr) expr);
-        else if (expr instanceof IncrementExpr)
-            visitIncrementExpression((IncrementExpr) expr);
-        else if (expr instanceof RescueExpr)
-            visitRescueExpression((RescueExpr) expr);
-        else if (expr instanceof TernaryExpr)
-            visitTernaryExpression((TernaryExpr) expr);
-        else if (expr instanceof BitwiseComplementExpr)
-            visitBitwiseComplementExpression((BitwiseComplementExpr) expr);
-        else if (expr instanceof UnaryMinusExpr)
-            visitUnaryMinusExpression((UnaryMinusExpr) expr);
+        if (expr instanceof CastExpr castExpr)
+            visitCastExpression(castExpr);
+        else if (expr instanceof StaticMethodCall call)
+            visitStaticMethodCallExpression(call);
+        else if (expr instanceof TrueExpr trueExpr)
+            visitTrueExpression(trueExpr);
+        else if (expr instanceof FalseExpr falseExpr)
+            visitFalseExpression(falseExpr);
+        else if (expr instanceof NumExpr numExpr)
+            visitNumberExpression(numExpr);
+        else if (expr instanceof IdentExpr identExpr)
+            visitIdentExpression(identExpr);
+        else if (expr instanceof NullExpr nullExpr)
+            visitNullExpression(nullExpr);
+        else if (expr instanceof ArrayAccessExpr accessExpr)
+            visitArrayAccessExpression(accessExpr);
+        else if (expr instanceof StaticField field)
+            visitStaticFieldExpression(field);
+        else if (expr instanceof NotExpr notExpr)
+            visitNotExpression(notExpr);
+        else if (expr instanceof ConstructorCallExpr callExpr1)
+            visitConstructorExpression(callExpr1);
+        else if (expr instanceof MethodCallExpr callExpr)
+            visitMethodCallExpression(callExpr);
+        else if (expr instanceof AndExpr andExpr1)
+            visitAndExpression(andExpr1);
+        else if (expr instanceof EqExpr eqExpr)
+            visitEqExpression(eqExpr);
+        else if (expr instanceof OrExpr orExpr1)
+            visitOrExpression(orExpr1);
+        else if (expr instanceof AssignmentExpr assignmentExpr)
+            visitAssignmentExpression(assignmentExpr);
+        else if (expr instanceof RangeExpr rangeExpr)
+            visitRangeExpression(rangeExpr);
+        else if (expr instanceof ShiftExpr shiftExpr)
+            visitShiftExpression(shiftExpr);
+        else if (expr instanceof AddExpr addExpr)
+            visitAddExpression(addExpr);
+        else if (expr instanceof RelExpr relExpr)
+            visitRelExpression(relExpr);
+        else if (expr instanceof BitXorExpr xorExpr)
+            visitBitXorExpression(xorExpr);
+        else if (expr instanceof BitOrExpr orExpr)
+            visitBitOrExpression(orExpr);
+        else if (expr instanceof MultExpr multExpr)
+            visitMultExpression(multExpr);
+        else if (expr instanceof BitAndExpr andExpr)
+            visitBitAndExpression(andExpr);
+        else if (expr instanceof ArrayInitializerExpr initializerExpr)
+            visitArrayInitializerExpression(initializerExpr);
+        else if (expr instanceof IncrementExpr incrementExpr)
+            visitIncrementExpression(incrementExpr);
+        else if (expr instanceof RescueExpr rescueExpr)
+            visitRescueExpression(rescueExpr);
+        else if (expr instanceof TernaryExpr ternaryExpr)
+            visitTernaryExpression(ternaryExpr);
+        else if (expr instanceof BitwiseComplementExpr complementExpr)
+            visitBitwiseComplementExpression(complementExpr);
+        else if (expr instanceof UnaryMinusExpr minusExpr)
+            visitUnaryMinusExpression(minusExpr);
     }
 
     default void visitCastExpression(CastExpr expr) {}

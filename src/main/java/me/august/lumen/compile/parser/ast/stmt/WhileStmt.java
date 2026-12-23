@@ -48,8 +48,7 @@ public class WhileStmt implements CodeBlock, VisitorConsumer, Loop {
         // if the condition is already a Conditional, we have
         // to modify the condition and if-body code generation
         // slightly to fit the structure of a while-loop.
-        if (condition instanceof Conditional) {
-            Conditional cond = (Conditional) condition;
+        if (condition instanceof Conditional cond) {
             Branch branch = cond.branch(body, null);
 
             repeat = new Label();

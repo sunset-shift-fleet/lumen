@@ -29,8 +29,7 @@ public class LumenTypeVisitor implements ASTVisitor {
 
     @Override
     public void visitExpression(Expression expr) {
-        if (expr instanceof OwnedExpr) {
-            OwnedExpr owned = (OwnedExpr) expr;
+        if (expr instanceof OwnedExpr owned) {
             if (owned.getOwner() != null) {
                 visitExpression(owned.getOwner());
                 handleMember(owned, owned.getOwner());
@@ -44,16 +43,14 @@ public class LumenTypeVisitor implements ASTVisitor {
 
     // TODO split up this mega-method
     private void handleRoot(Expression expr) {
-        if (expr instanceof Typed) {
-            Typed typed = (Typed) expr;
+        if (expr instanceof Typed typed) {
             if (!typed.isResolved()) {
                 Type type = resolver.resolveType(typed.getUnresolvedType());
                 typed.setResolvedType(type);
             }
         }
 
-        if (expr instanceof StaticField) {
-            StaticField stc = (StaticField) expr;
+        if (expr instanceof StaticField stc) {
 
             ClassData cls = deps.lookup(stc.getResolvedType().getClassName());
             if (cls == null)
@@ -61,8 +58,7 @@ public class LumenTypeVisitor implements ASTVisitor {
 
             FieldData field = cls.getField(stc.getFieldName());
             stc.setType(field.getType());
-        } else if (expr instanceof StaticMethodCall) {
-            StaticMethodCall call = (StaticMethodCall) expr;
+        } else if (expr instanceof StaticMethodCall call) {
 
             ClassData cls = deps.lookup(call.getResolvedType().getClassName());
             if (cls == null)
@@ -91,8 +87,7 @@ public class LumenTypeVisitor implements ASTVisitor {
 
 
         if (parentType.getSort() == Type.ARRAY) {
-            if (expr instanceof IdentExpr) {
-                IdentExpr ident  = (IdentExpr) expr;
+            if (expr instanceof IdentExpr ident) {
                 String fieldName = ident.getIdentifier();
                 if (fieldName.equals("len") || fieldName.equals("length")) {
                     ident.setVariableReference(new ArrayLengthReference(parent));
@@ -107,11 +102,9 @@ public class LumenTypeVisitor implements ASTVisitor {
         ClassData cls = deps.lookup(parentType.getClassName());
 
         // expr is a field
-        if (expr instanceof IdentExpr) {
-            IdentExpr ident = (IdentExpr) expr;
+        if (expr instanceof IdentExpr ident) {
             handleField(ident, cls, className);
-        } else if (expr instanceof MethodCallExpr) {
-            MethodCallExpr call = (MethodCallExpr) expr;
+        } else if (expr instanceof MethodCallExpr call) {
             handleMethod(call, cls, className);
         }
     }
