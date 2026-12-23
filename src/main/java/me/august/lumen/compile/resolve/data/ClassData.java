@@ -27,6 +27,8 @@ public class ClassData extends BaseData {
 
     String superClass;
     String[] interfaces;
+    // Complete interface list, used for assignability checks
+    String[] allInterfaces;
 
     public ClassData(String name, ModifierSet modifiers) {
         super(name, modifiers);
@@ -50,11 +52,18 @@ public class ClassData extends BaseData {
         if (cls.getSuperclass() != null)
             data.superClass = cls.getSuperclass().getName();
 
-        String[] interfaces = new String[cls.getInterfaces().length];
-        for (int i = 0; i < interfaces.length; i++) {
-            interfaces[i] = cls.getInterfaces()[i].getName();
+        // Skip interfaces added to JDK classes after Java 8 (Constable, ConstantDesc)
+        java.util.List<String> interfaceNames = new java.util.ArrayList<>();
+        for (Class<?> itf : cls.getInterfaces()) {
+            String name = itf.getName();
+            if (name.equals("java.lang.constant.Constable")
+                    || name.equals("java.lang.constant.ConstantDesc")) continue;
+            interfaceNames.add(name);
         }
-        data.interfaces = interfaces;
+        data.interfaces = interfaceNames.toArray(new String[0]);
+        data.allInterfaces = new String[cls.getInterfaces().length];
+        for (int i = 0; i < data.allInterfaces.length; i++)
+            data.allInterfaces[i] = cls.getInterfaces()[i].getName();
 
         for (Method method : cls.getDeclaredMethods()) {
             Type returnType = Type.getType(method.getReturnType());
@@ -116,7 +125,7 @@ public class ClassData extends BaseData {
         }
 
 
-        for (String itf : interfaces) {
+        for (String itf : allInterfaces != null ? allInterfaces : interfaces) {
             ClassData itfClass = lookup.lookup(itf);
             if (itf != null) {
                 int itfDist = itfClass.assignableDistance(type, lookup, dist + 1);
@@ -179,7 +188,7 @@ public class ClassData extends BaseData {
         ClassData classData;
 
         public ClassAnalyzer() {
-            super(Opcodes.ASM5);
+            super(Opcodes.ASM9);
         }
 
         @Override
