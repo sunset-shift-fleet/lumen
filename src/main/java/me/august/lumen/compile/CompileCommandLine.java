@@ -13,7 +13,7 @@ import org.fusesource.jansi.Ansi;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Collection;
 import java.util.jar.JarFile;
 
@@ -46,8 +46,8 @@ public class CompileCommandLine implements Runnable {
         }
 
         for (Object f : options.nonOptionArguments()) {
-            if (f instanceof String string) {
-                String file = new File(string).getAbsolutePath();
+            if (f instanceof String) {
+                String file = new File((String) f).getAbsolutePath();
                 String source = FileUtil.read(file);
                 if (source == null) throw new RuntimeException("File not found: " + file);
                 compileSource(source, file);
@@ -76,7 +76,7 @@ public class CompileCommandLine implements Runnable {
     private void saveBytecode(byte[] bytes, String name, String path) {
         String fileName = new File(path).getParentFile() + "/" + name + ".class";
         try {
-            Files.write(Path.of(fileName), bytes);
+            Files.write(Paths.get(fileName), bytes);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

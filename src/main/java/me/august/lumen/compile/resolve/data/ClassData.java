@@ -27,8 +27,6 @@ public class ClassData extends BaseData {
 
     String superClass;
     String[] interfaces;
-    // Complete interface list used for assignability; null means same as interfaces.
-    String[] allInterfaces;
 
     public ClassData(String name, ModifierSet modifiers) {
         super(name, modifiers);
@@ -52,19 +50,15 @@ public class ClassData extends BaseData {
         if (cls.getSuperclass() != null)
             data.superClass = cls.getSuperclass().getName();
 
-        // getInterfaces() hides Constable and ConstantDesc (added in JDK 12) to keep the
-        // Java 8 view; assignability still uses the complete list in allInterfaces.
-        data.allInterfaces = new String[cls.getInterfaces().length];
-        for (int i = 0; i < data.allInterfaces.length; i++)
-            data.allInterfaces[i] = cls.getInterfaces()[i].getName();
-        List<String> names = new ArrayList<>();
+        // Skip interfaces added to JDK classes after Java 8 (Constable, ConstantDesc)
+        java.util.List<String> interfaceNames = new java.util.ArrayList<>();
         for (Class<?> itf : cls.getInterfaces()) {
-            String n = itf.getName();
-            if (n.equals("java.lang.constant.Constable") || n.equals("java.lang.constant.ConstantDesc"))
-                continue;
-            names.add(n);
+            String name = itf.getName();
+            if (name.equals("java.lang.constant.Constable")
+                    || name.equals("java.lang.constant.ConstantDesc")) continue;
+            interfaceNames.add(name);
         }
-        data.interfaces = names.toArray(new String[0]);
+        data.interfaces = interfaceNames.toArray(new String[0]);
 
         for (Method method : cls.getDeclaredMethods()) {
             Type returnType = Type.getType(method.getReturnType());
@@ -126,7 +120,7 @@ public class ClassData extends BaseData {
         }
 
 
-        for (String itf : allInterfaces != null ? allInterfaces : interfaces) {
+        for (String itf : interfaces) {
             ClassData itfClass = lookup.lookup(itf);
             if (itf != null) {
                 int itfDist = itfClass.assignableDistance(type, lookup, dist + 1);
@@ -189,7 +183,7 @@ public class ClassData extends BaseData {
         ClassData classData;
 
         public ClassAnalyzer() {
-            super(Opcodes.ASM9);
+            super(Opcodes.ASM5);
         }
 
         @Override

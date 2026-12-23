@@ -25,12 +25,12 @@ public class NumExpr extends TerminalExpression {
         // pushInt can handle byte, short, and int ranges
         if (value instanceof Integer || value instanceof Byte || value instanceof Short) {
             BytecodeUtil.pushInt(visitor, (int) value);
-        } else if (value instanceof Long long1) {
-            BytecodeUtil.pushLong(visitor, long1);
-        } else if (value instanceof Float float1) {
-            BytecodeUtil.pushFloat(visitor, float1);
-        } else if (value instanceof Double double1) {
-            BytecodeUtil.pushDouble(visitor, double1);
+        } else if (value instanceof Long) {
+            BytecodeUtil.pushLong(visitor, (long) value);
+        } else if (value instanceof Float) {
+            BytecodeUtil.pushFloat(visitor, (float) value);
+        } else if (value instanceof Double) {
+            BytecodeUtil.pushDouble(visitor, (double) value);
         }
     }
 

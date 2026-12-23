@@ -50,8 +50,8 @@ public class Body implements CodeBlock, VisitorConsumer {
     public void accept(ASTVisitor visitor) {
         visitor.visitBody(this);
         for (CodeBlock code : children) {
-            if (code instanceof VisitorConsumer consumer)
-                consumer.accept(visitor);
+            if (code instanceof VisitorConsumer)
+                ((VisitorConsumer) code).accept(visitor);
         }
         visitor.visitBodyEnd(this);
     }

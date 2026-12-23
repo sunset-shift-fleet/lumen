@@ -29,21 +29,24 @@ public final class BytecodeUtil implements Opcodes {
 
     private static void initOpcodeTable() {
         for (Field field : Opcodes.class.getFields()) {
-            if (field.getType() != int.class || !field.getName().matches("[A-Z][A-Z0-9_]*")
-                || field.getName().matches("(ACC_|T_|H_|F_|SOURCE_|ASM|V\\d|V_).*"))
-                continue;
+            String name = field.getName();
+            if (field.getType() != int.class
+                || name.startsWith("ACC_") || name.startsWith("T_")
+                || name.startsWith("H_") || name.startsWith("F_")
+                || name.startsWith("V") || name.startsWith("ASM")
+                || name.startsWith("SOURCE_")) continue;
             try {
-                OPCODES.put(field.getName(), field.getInt(null));
+                OPCODES.put(name, field.getInt(null));
             } catch (IllegalAccessException ignored) {}
         }
     }
 
     private static void initAccessTable() {
         for (Field field : Opcodes.class.getFields()) {
-            if (field.getType() != int.class || !field.getName().startsWith("ACC_"))
-                continue;
+            String name = field.getName();
+            if (field.getType() != int.class || !name.startsWith("ACC_")) continue;
             try {
-                ACC_MODS.put(field.getName(), field.getInt(null));
+                ACC_MODS.put(name, field.getInt(null));
             } catch (IllegalAccessException ignored) {}
         }
     }

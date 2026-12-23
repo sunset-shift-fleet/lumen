@@ -40,8 +40,8 @@ public class TernaryExpr implements Expression, Conditional {
 
     @Override
     public Branch branch(MethodCodeGen ifBranch, MethodCodeGen elseBranch) {
-        if (condition instanceof Conditional conditional) {
-            return conditional.branch(ifBranch, elseBranch);
+        if (condition instanceof Conditional) {
+            return ((Conditional) condition).branch(ifBranch, elseBranch);
         } else if (condition.expressionType().getSort() == Type.BOOLEAN) {
             return Branch.branchBoolean(condition, ifBranch, elseBranch);
         } else {

@@ -167,13 +167,13 @@ public class VariableVisitor implements ASTVisitor {
 
     @Override
     public void visitExpression(Expression expr) {
-        if (expr instanceof OwnedExpr ownedExpr) {
-            Expression tail = ownedExpr.getTail();
-            if (tail instanceof IdentExpr identExpr) {
-                handleIdent(identExpr);
+        if (expr instanceof OwnedExpr) {
+            Expression tail = ((OwnedExpr) expr).getTail();
+            if (tail instanceof IdentExpr) {
+                handleIdent((IdentExpr) tail);
             }
-        } else if (expr instanceof RescueExpr rescueExpr) {
-            rescueExpr.setExceptionVariableIndex(nextLocalIndex());
+        } else if (expr instanceof RescueExpr) {
+            ((RescueExpr) expr).setExceptionVariableIndex(nextLocalIndex());
         }
     }
 
@@ -203,7 +203,8 @@ public class VariableVisitor implements ASTVisitor {
 
         while (s != null) {
             for (VariableReference vr : s.getVariableTable().values()) {
-                if (vr instanceof LocalVariable local) {
+                if (vr instanceof LocalVariable) {
+                    LocalVariable local = (LocalVariable) vr;
                     if (local.getIndex() > max)
                         max = local.getIndex();
                 }

@@ -17,8 +17,8 @@ import java.util.List;
 public class IfStmt implements CodeBlock, VisitorConsumer {
 
     private static Branch toBranch(Expression expr, MethodCodeGen ifBranch, MethodCodeGen elseBranch) {
-        if (expr instanceof Conditional conditional) {
-            return conditional.branch(ifBranch, elseBranch);
+        if (expr instanceof Conditional) {
+            return ((Conditional) expr).branch(ifBranch, elseBranch);
         } else if (expr.expressionType().getSort() == Type.BOOLEAN) {
             return Branch.branchBoolean(expr, ifBranch, elseBranch);
         } else {

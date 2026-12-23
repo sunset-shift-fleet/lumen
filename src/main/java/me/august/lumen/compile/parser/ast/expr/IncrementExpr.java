@@ -64,7 +64,8 @@ public class IncrementExpr extends UnaryExpression {
 
         // if it's a local variable, use IINC instruction
         VariableReference var = value.getVariableReference();
-        if (var instanceof LocalVariable local) {
+        if (var instanceof LocalVariable) {
+            LocalVariable local = (LocalVariable) var;
             visitor.visitIincInsn(local.getIndex(), op.delta);
         } else { // otherwise: load, add 1, save
             var.generateSetCode(visitor, (m) -> {
