@@ -50,8 +50,9 @@ public class ClassData extends BaseData {
         if (cls.getSuperclass() != null)
             data.superClass = cls.getSuperclass().getName();
 
-        // Skip interfaces added to JDK classes after Java 8 (Constable, ConstantDesc)
-        java.util.List<String> names = new java.util.ArrayList<>();
+        // Known loss of accuracy: Constable and ConstantDesc (added in JDK 12) are
+        // hidden so reflected JDK classes keep the Java 8 interface view Lumen targets.
+        List<String> names = new ArrayList<>();
         for (Class<?> itf : cls.getInterfaces()) {
             String n = itf.getName();
             if (n.equals("java.lang.constant.Constable") || n.equals("java.lang.constant.ConstantDesc"))
@@ -183,7 +184,7 @@ public class ClassData extends BaseData {
         ClassData classData;
 
         public ClassAnalyzer() {
-            super(Opcodes.ASM5);
+            super(Opcodes.ASM9);
         }
 
         @Override

@@ -27,30 +27,21 @@ public final class BytecodeUtil implements Opcodes {
         initAccessTable();
     }
 
-    private static final int ASM_OPCODE_FIELDS_START_INDEX = 60;
-    private static final int ASM_OPCODE_FIELDS_END_INDEX   = 216;
-
     private static void initOpcodeTable() {
-        int start = ASM_OPCODE_FIELDS_START_INDEX;
-        int end   = ASM_OPCODE_FIELDS_END_INDEX;
-
-        for (int i = start; i <= end; i++) {
-            Field field = Opcodes.class.getFields()[i];
+        for (Field field : Opcodes.class.getFields()) {
+            if (field.getType() != int.class || !field.getName().matches("[A-Z][A-Z0-9_]*")
+                || field.getName().matches("(ACC_|T_|H_|F_|SOURCE_|ASM|V\\d|V_).*"))
+                continue;
             try {
                 OPCODES.put(field.getName(), field.getInt(null));
             } catch (IllegalAccessException ignored) {}
         }
     }
 
-    private static final int ASM_ACC_FIELDS_START_INDEX = 10;
-    private static final int ASM_ACC_FIELDS_END_INDEX   = 29;
-
     private static void initAccessTable() {
-        int start = ASM_ACC_FIELDS_START_INDEX;
-        int end   = ASM_ACC_FIELDS_END_INDEX;
-
-        for (int i = start; i <= end; i++) {
-            Field field = Opcodes.class.getFields()[i];
+        for (Field field : Opcodes.class.getFields()) {
+            if (field.getType() != int.class || !field.getName().startsWith("ACC_"))
+                continue;
             try {
                 ACC_MODS.put(field.getName(), field.getInt(null));
             } catch (IllegalAccessException ignored) {}
